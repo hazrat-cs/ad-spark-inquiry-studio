@@ -95,6 +95,40 @@ export function EnquiryForm() {
             <span>Working with businesses worldwide.</span>
           </dd>
         </dl>
+        <div className="next-steps">
+          <p className="eyebrow">What happens next</p>
+          <ol>
+            <li>
+              <span>01</span>
+              <div>
+                <h3>You send your enquiry</h3>
+                <p>
+                  Share your goals, your current channels and anything you’d like us to look at.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>We review your account or goals</h3>
+                <p>
+                  We look at your account, or your goals if you’re starting fresh, and check how
+                  conversions are measured.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>You get practical next steps</h3>
+                <p>
+                  Written findings with prioritized recommendations and a practical 30-day action
+                  plan.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </aside>
       <div className="contact-form-panel">
         {isSuccess ? (

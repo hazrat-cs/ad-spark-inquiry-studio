@@ -7,6 +7,7 @@ import { Results } from "@/components/home/results";
 import { Process } from "@/components/home/process";
 import { Industries } from "@/components/home/industries";
 import { Faq } from "@/components/home/faq";
+import { ReviewPreview } from "@/components/home/review-preview";
 import { ProjectCta } from "@/components/project-cta";
 
 export const Route = createFileRoute("/")({
@@ -46,6 +47,7 @@ function HomePage() {
       <Results />
       <Process />
       <Industries />
+      <ReviewPreview />
       <Faq />
       <ProjectCta />
     </main>

@@ -4,6 +4,7 @@ import { business, services } from "@/data/site";
 import { PageIntro } from "@/components/page-intro";
 import { ServiceDetail } from "@/components/services/service-detail";
 import { ProjectCta } from "@/components/project-cta";
+import { OtherServices } from "@/components/services/other-services";
 import { MissingPage, PageError } from "@/components/missing-page";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -50,6 +51,7 @@ function ServicePage() {
         cta
       />
       <ServiceDetail service={service} />
+      <OtherServices currentSlug={service.slug} />
       <ProjectCta />
     </main>
   );

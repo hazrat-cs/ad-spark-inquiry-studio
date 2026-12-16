@@ -36,3 +36,5 @@ use the editor.
 - Page images are Lovable asset pointers in `src/assets/*.asset.json`, never hot-linked from other sites. Why: third-party hosts can remove them.
 - The contact form saves through the `submitEnquiry` server function (`src/lib/enquiries.functions.ts`) with the admin client; the `enquiries` table has no visitor policies. Why: visitors must never read enquiries.
 - Validation rules for the form live in `src/lib/enquiry-schema.ts`, shared by browser and server. Why: one source of truth, covered by `src/test/enquiry-schema.test.ts`.
+- Scroll-in animation is CSS only: one selector list under `@supports (animation-timeline: view())` in `src/styles.css`; add a new block's selector there, with no JavaScript that edits classes. Why: class edits before hydration caused React mismatch errors, and content must stay visible without support. Ancestors of revealed blocks use `overflow: clip`, never `hidden`, which would become their scroll timeline.
+- Animate position with the `translate`/`scale` properties, not `transform`, on ported classes. Why: several of them already use `transform` for rotation.
