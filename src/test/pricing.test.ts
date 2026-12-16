@@ -26,11 +26,13 @@ describe("plan pricing", () => {
     expect(formatUsd(quote("Essentials", "3-months").perMonth)).toBe("$766.67");
   });
 
-  it("makes the 6-month term cheaper per month than the 3-month term", () => {
-    for (const plan of plans) {
-      expect(quote(plan.name, "6-months").perMonth).toBeLessThan(
-        quote(plan.name, "3-months").perMonth,
-      );
-    }
+  it("shows the 6-month saving against paying monthly", () => {
+    expect(quote("Essentials", "6-months")).toMatchObject({ price: 4000, was: 4800, save: 800 });
+    expect(quote("Growth", "6-months")).toMatchObject({ price: 8000, was: 9300, save: 1300 });
+    expect(quote("Full-Funnel Growth", "6-months")).toMatchObject({
+      price: 12000,
+      was: 13800,
+      save: 1800,
+    });
   });
 });

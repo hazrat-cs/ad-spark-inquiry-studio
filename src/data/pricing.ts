@@ -85,7 +85,7 @@ export const plans: Plan[] = [
     name: "Essentials",
     channels: ["Meta", "TikTok", "Google"],
     focus: "One channel of your choice: Meta, TikTok or Google.",
-    prices: { monthly: 800, "3-months": 2300, "6-months": 4500 },
+    prices: { monthly: 800, "3-months": 2300, "6-months": 4000 },
     items: [
       "Choose Meta, TikTok or Google",
       "Campaign strategy and management",
@@ -99,7 +99,7 @@ export const plans: Plan[] = [
     name: "Growth",
     channels: ["Meta", "TikTok", "Google"],
     focus: "Two channels of your choice, with coordinated management and creative.",
-    prices: { monthly: 1550, "3-months": 4400, "6-months": 8600 },
+    prices: { monthly: 1550, "3-months": 4400, "6-months": 8000 },
     items: [
       "Choose any two: Meta, TikTok or Google",
       "Campaign strategy and management",
@@ -113,7 +113,7 @@ export const plans: Plan[] = [
     name: "Full-Funnel Growth",
     channels: ["Meta", "TikTok", "Google"],
     focus: "Meta, TikTok and Google ads managed together, with creative and tracking included.",
-    prices: { monthly: 2300, "3-months": 6400, "6-months": 12600 },
+    prices: { monthly: 2300, "3-months": 6400, "6-months": 12000 },
     items: [
       "Meta, TikTok and Google management",
       "Campaign strategy and management",
