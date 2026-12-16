@@ -1,23 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "@/lib/seo";
+import { business, faqs } from "@/data/site";
+import { Hero } from "@/components/home/hero";
+import { Services } from "@/components/home/services";
+import { Results } from "@/components/home/results";
+import { Process } from "@/components/home/process";
+import { Industries } from "@/components/home/industries";
+import { Faq } from "@/components/home/faq";
+import { ProjectCta } from "@/components/project-cta";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () =>
+    seo({
+      title: "Ads Genius Pro — Smart Ads. Real Growth.",
+      description:
+        "Grow your business with Google, Meta and TikTok advertising. Ads Genius Pro brings strategy, creative and clear measurement to every campaign.",
+      jsonLd: [
+        { "@context": "https://schema.org", "@type": "WebSite", name: business.name },
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: business.name,
+          email: business.email,
+          telephone: business.phone,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        },
+      ],
+    }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero />
+      <Services />
+      <Results />
+      <Process />
+      <Industries />
+      <Faq />
+      <ProjectCta />
+    </main>
   );
 }

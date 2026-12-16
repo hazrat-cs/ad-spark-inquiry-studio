@@ -1,0 +1,93 @@
+[
+  {
+    "capability": "code",
+    "source": "Hostinger Horizons export: React Router 8 app in apps/web (home, services, service detail, pricing, results, result detail, about, contact, privacy)",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none: all pages opened in a browser"
+  },
+  {
+    "capability": "schema",
+    "source": "PocketBase collection enquiries (pb_migrations/1795981639_create_enquiries.js)",
+    "outcome": "migrate",
+    "status": "done",
+    "next_action": "none: public.enquiries created in Lovable Cloud"
+  },
+  {
+    "capability": "records",
+    "source": "apps/pocketbase/pb_data/data.db: enquiries has 0 rows",
+    "outcome": "nothing to import",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "auth identities",
+    "source": "PocketBase users collection has 0 rows; one platform superuser (Hostinger admin account, not an app user)",
+    "outcome": "nothing to import",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "authorization",
+    "source": "enquiries: public create only, no list/view/update/delete",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none: server-side insert only, no visitor policies"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "No storage files in pb_data; page images hot-linked from images.hostinger.com, runpeptideads.com and hazrat-gads.netlify.app",
+    "outcome": "migrate",
+    "status": "done",
+    "next_action": "none: 7 images copied to Lovable assets"
+  },
+  {
+    "capability": "external providers",
+    "source": "Hostinger builder mailer (platform runtime, BUILDER_MAILER_*), no user-owned providers",
+    "outcome": "replace",
+    "status": "verified",
+    "next_action": "none: owner notification sent on test enquiry"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "/sitemap.xml, /robots.txt, /llms.txt; /api/health and /api/* are Hostinger platform proxy plumbing",
+    "outcome": "migrate sitemap, robots, llms; drop platform proxy",
+    "status": "verified",
+    "next_action": "none: sitemap.xml, robots.txt and llms.txt return 200"
+  },
+  {
+    "capability": "callbacks and webhooks",
+    "source": "none",
+    "outcome": "none",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schedules",
+    "source": "none",
+    "outcome": "none",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "secrets",
+    "source": ".env holds only Hostinger platform values (PocketBase superuser, builder mailer); not read",
+    "outcome": "not needed",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "cutover",
+    "source": "Site currently published on Hostinger",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "User publishes here and points their domain when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "done",
+    "status": "verified",
+    "next_action": "none: pages, not-found, test enquiry stored and removed, owner email sent"
+  }
+]

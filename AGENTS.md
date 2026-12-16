@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site copy, services, results and pricing live in `src/data/*.ts`; pages read from there. Why: one place to edit content.
+- Page styling is the class-based CSS ported from the original site, kept in `src/styles.css` below the tokens. Why: keeps the imported design intact; extend those classes rather than restyling with utilities.
+- Page images are Lovable asset pointers in `src/assets/*.asset.json`, never hot-linked from other sites. Why: third-party hosts can remove them.
+- The contact form saves through the `submitEnquiry` server function (`src/lib/enquiries.functions.ts`) with the admin client; the `enquiries` table has no visitor policies. Why: visitors must never read enquiries.
+- Validation rules for the form live in `src/lib/enquiry-schema.ts`, shared by browser and server. Why: one source of truth, covered by `src/test/enquiry-schema.test.ts`.
