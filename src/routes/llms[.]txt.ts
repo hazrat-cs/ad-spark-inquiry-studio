@@ -19,7 +19,7 @@ Historical, platform-reported results from Hazrat Ali’s portfolio; not guarant
 ${studies.map((study) => `- [${study.title}](${origin}/results/${study.slug}): ${study.summary}`).join("\n")}
 
 ## Pricing
-- [Google Ads management plans](${origin}/pricing): fees confirmed in your proposal after a free account review.
+- [Ad management plans](${origin}/pricing): Essentials, Growth and Full-Funnel Growth, billed monthly or as 3-month and 6-month terms.
 
 ## Contact
 - [Start a conversation](${origin}/contact)

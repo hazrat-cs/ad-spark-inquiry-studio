@@ -1,18 +1,25 @@
-import { Link } from "@tanstack/react-router";
+import { Link, getRouteApi } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
-import { audit, plans } from "@/data/pricing";
+import { AD_SPEND_NOTE, audit, formatUsd, planQuote, plans, terms } from "@/data/pricing";
+
+const route = getRouteApi("/pricing");
 
 export function PricingPlans() {
+  const { term: termId = "monthly" } = route.useSearch();
+  const term = terms.find((item) => item.id === termId) ?? terms[0];
+  if (!term) return null;
+  const isMonthly = term.months === 1;
+
   return (
     <section className="section pricing-section" id="pricing">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Pricing / Clear scope. Confirmed fees.</p>
+          <p className="eyebrow">Pricing / Clear scope. Fixed fees.</p>
           <h2>CHOOSE YOUR NEXT STAGE.</h2>
         </div>
         <p>
-          Google Ads first, or a coordinated multi-channel plan. Every fee is confirmed in your
-          proposal after a free review — no surprises.
+          One, two or all three channels. Pay monthly, or choose a 3-month or 6-month term for a
+          lower total.
         </p>
       </div>
 
@@ -40,35 +47,81 @@ export function PricingPlans() {
         </div>
       </article>
 
-      <div className="plan-grid">
-        {plans.map((plan) => (
-          <article
-            key={plan.name}
-            className={plan.googleHighlight ? "plan-card plan-google" : "plan-card"}
+      <nav className="term-toggle" aria-label="Billing term">
+        {terms.map((item) => (
+          <Link
+            key={item.id}
+            to="/pricing"
+            search={item.months === 1 ? {} : { term: item.id }}
+            replace
+            resetScroll={false}
+            activeProps={{ className: "" }}
+            className={item.id === term.id ? "current" : undefined}
+            aria-current={item.id === term.id ? "true" : undefined}
           >
-            <div className="plan-channels">
-              {plan.channels.map((channel) => (
-                <span key={channel}>{channel}</span>
-              ))}
-            </div>
-            <h3>{plan.name}</h3>
-            <p className="plan-focus">{plan.focus}</p>
-            <div className="plan-price">
-              <strong>{plan.price}</strong>
-              <span>{plan.priceNote}</span>
-            </div>
-            <ul className="plan-items">
-              {plan.items.map((item) => (
-                <li key={item}>
-                  <Check size={15} /> {item}
-                </li>
-              ))}
-            </ul>
-            <Link to="/contact" className="button">
-              Discuss {plan.name} <ArrowUpRight size={16} />
-            </Link>
-          </article>
+            {item.label}
+          </Link>
         ))}
+      </nav>
+      {terms
+        .filter((item) => item.months > 1)
+        .map((item) => (
+          <p className="term-summary" key={item.id}>
+            {item.months}-month options:{" "}
+            {plans
+              .map((plan) => {
+                const quote = planQuote(plan, item);
+                return `${plan.name} ${formatUsd(quote.price)} (save ${formatUsd(quote.save)})`;
+              })
+              .join(" · ")}
+          </p>
+        ))}
+
+      <div className="plan-grid">
+        {plans.map((plan) => {
+          const quote = planQuote(plan, term);
+          return (
+            <article key={plan.name} className="plan-card">
+              <div className="plan-channels">
+                {plan.channels.map((channel) => (
+                  <span key={channel}>{channel}</span>
+                ))}
+              </div>
+              <h3>{plan.name}</h3>
+              <div className="plan-price">
+                <div className="plan-price-line">
+                  <strong>{formatUsd(quote.price)}</strong>
+                  <span>/ {term.unit}</span>
+                </div>
+                {!isMonthly && (
+                  <span className="plan-saving">
+                    <span>
+                      Was <s>{formatUsd(quote.was)}</s>
+                    </span>
+                    <b>Save {formatUsd(quote.save)}</b>
+                    <span>{formatUsd(quote.perMonth)} per month equivalent</span>
+                  </span>
+                )}
+              </div>
+              <p className="plan-focus">
+                {plan.focus} {term.descriptionSuffix}
+              </p>
+              <ul className="plan-items">
+                {plan.items.map((item) => (
+                  <li key={item}>
+                    <Check size={15} /> {item}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="button">
+                {isMonthly ? `${term.cta} ${plan.name}` : term.cta} <ArrowUpRight size={16} />
+              </Link>
+              <p className="plan-note">
+                {term.note} {AD_SPEND_NOTE}
+              </p>
+            </article>
+          );
+        })}
       </div>
 
       <p className="fine-print">

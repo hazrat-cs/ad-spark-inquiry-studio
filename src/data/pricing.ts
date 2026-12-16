@@ -1,12 +1,70 @@
+export type TermId = "monthly" | "3-months" | "6-months";
+
+export type Term = {
+  id: TermId;
+  label: string;
+  months: number;
+  unit: string;
+  cta: string;
+  descriptionSuffix: string;
+  note: string;
+};
+
 export type Plan = {
   name: string;
   channels: string[];
   focus: string;
-  price: string;
-  priceNote: string;
+  /** Total fee in US dollars for each term. */
+  prices: Record<TermId, number>;
   items: string[];
-  googleHighlight?: boolean;
 };
+
+export const AD_SPEND_NOTE = "Covers up to $6,000/mo in ad spend per channel.";
+
+export const terms: Term[] = [
+  {
+    id: "monthly",
+    label: "Monthly",
+    months: 1,
+    unit: "month",
+    cta: "Discuss",
+    descriptionSuffix: "",
+    note: "Billed monthly.",
+  },
+  {
+    id: "3-months",
+    label: "3 Months",
+    months: 3,
+    unit: "3 months",
+    cta: "Choose 3 months",
+    descriptionSuffix: "Three months of management.",
+    note: "One total fee for all three months.",
+  },
+  {
+    id: "6-months",
+    label: "6 Months",
+    months: 6,
+    unit: "6 months",
+    cta: "Choose 6 months",
+    descriptionSuffix: "Six months of management.",
+    note: "One total fee for all six months.",
+  },
+];
+
+export function isTermId(value: unknown): value is TermId {
+  return terms.some((term) => term.id === value);
+}
+
+export function formatUsd(amount: number): string {
+  return `$${amount.toLocaleString("en-US", { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 })}`;
+}
+
+/** Price for a plan on a term, with the saving against paying monthly for the same period. */
+export function planQuote(plan: Plan, term: Term) {
+  const price = plan.prices[term.id];
+  const was = plan.prices.monthly * term.months;
+  return { price, was, save: was - price, perMonth: price / term.months };
+}
 
 export const audit = {
   name: "Free Account Review",
@@ -24,50 +82,44 @@ export const audit = {
 
 export const plans: Plan[] = [
   {
-    name: "Google Ads Launch",
-    channels: ["Google"],
-    focus:
-      "One channel, done properly. Best for businesses starting with high-intent search traffic.",
-    price: "Fee on request",
-    priceNote: "confirmed in your proposal",
-    googleHighlight: true,
+    name: "Essentials",
+    channels: ["Meta", "TikTok", "Google"],
+    focus: "One channel of your choice: Meta, TikTok or Google.",
+    prices: { monthly: 800, "3-months": 2300, "6-months": 4500 },
     items: [
-      "Search campaign strategy, setup and management",
-      "Keyword research and account structure",
-      "Ad copy writing and testing",
-      "Conversion tracking setup and validation",
-      "Smart Bidding and budget pacing",
-      "Monthly performance reporting",
+      "Choose Meta, TikTok or Google",
+      "Campaign strategy and management",
+      "AI static and video creatives",
+      "Creative concepts and format variations",
+      "Tracking setup and measurement review",
+      "Weekly performance reporting",
     ],
   },
   {
-    name: "Google Ads Growth",
-    channels: ["Google"],
-    focus: "For businesses ready to expand beyond search into Shopping and Performance Max.",
-    price: "Fee on request",
-    priceNote: "confirmed in your proposal",
-    googleHighlight: true,
+    name: "Growth",
+    channels: ["Meta", "TikTok", "Google"],
+    focus: "Two channels of your choice, with coordinated management and creative.",
+    prices: { monthly: 1550, "3-months": 4400, "6-months": 8600 },
     items: [
-      "Everything in Google Ads Launch",
-      "Shopping and Merchant Center optimization",
-      "Performance Max with audience signals",
-      "Remarketing and audience building",
-      "Landing page and feed recommendations",
-      "Monthly reporting and strategy call",
-    ],
-  },
-  {
-    name: "Multi-Channel Growth",
-    channels: ["Google", "Meta", "TikTok"],
-    focus: "Google Ads plus one or two more channels, managed together with a coordinated plan.",
-    price: "Fee on request",
-    priceNote: "confirmed in your proposal",
-    items: [
-      "Google Ads management included",
-      "Add Meta and/or TikTok campaigns",
+      "Choose any two: Meta, TikTok or Google",
+      "Campaign strategy and management",
+      "AI static and video creatives",
       "Cross-channel budget and testing plan",
-      "Creative and copy across channels",
-      "Tracking and conversion review",
+      "Tracking setup and conversion event review",
+      "Weekly performance reporting",
+    ],
+  },
+  {
+    name: "Full-Funnel Growth",
+    channels: ["Meta", "TikTok", "Google"],
+    focus: "Meta, TikTok and Google ads managed together, with creative and tracking included.",
+    prices: { monthly: 2300, "3-months": 6400, "6-months": 12600 },
+    items: [
+      "Meta, TikTok and Google management",
+      "Campaign strategy and management",
+      "AI static and video creatives",
+      "Three-channel budget and testing plan",
+      "Tracking setup and conversion event review",
       "Weekly performance reporting",
     ],
   },
@@ -77,7 +129,7 @@ export const pricingFaqs = [
   {
     question: "How much do you charge?",
     answer:
-      "Management fees are confirmed in your proposal after a free account review, because scope depends on your channels, budget and goals. We do not publish unverified price figures — you receive a clear, fixed fee before any work begins.",
+      "Essentials is $800 a month, Growth is $1,550 a month and Full-Funnel Growth is $2,300 a month. Choosing a 3-month or 6-month term lowers the total. Each plan covers up to $6,000 a month in ad spend per channel.",
   },
   {
     question: "Is ad spend included in the fee?",
@@ -87,12 +139,12 @@ export const pricingFaqs = [
   {
     question: "Which plan should I choose?",
     answer:
-      "If you are starting out or focused on high-intent demand, begin with a Google Ads plan. If you already run Google Ads and want to build demand on other channels, Multi-Channel Growth coordinates them together.",
+      "Essentials covers one channel of your choice — Meta, TikTok or Google. Growth covers any two, managed together. Full-Funnel Growth covers all three with creative and tracking included.",
   },
   {
     question: "Do plans have a long-term lock-in?",
     answer:
-      "Monthly management is month to month. The final scope, reporting routine and payment terms are confirmed in your proposal before work begins.",
+      "The monthly option is billed month to month. The 3-month and 6-month options are one total fee for the whole term, at a lower price than paying monthly. The final scope and payment terms are confirmed before work begins.",
   },
   {
     question: "Are results guaranteed?",
